@@ -2,28 +2,64 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-A cross-platform viewer and analysis tool for large JSON files, with on-demand tree browsing, full-text search, multi-file comparison, and property watches.
+Madis JSON is a cross-platform desktop viewer and analysis tool for large JSON files. Browse huge documents without loading them into memory, search precisely, compare versions side by side, and turn the result into the format you need.
 
 Website: <https://madis.top>
 
 ## Download
 
-Download the latest installers from [GitHub Releases](https://github.com/MadisTop/madis-json/releases) or [Gitee Releases](https://gitee.com/Madis/madis-json/releases).
+- Get the latest installers from [GitHub Releases](https://github.com/MadisTop/madis-json/releases) or [Gitee Releases](https://gitee.com/Madis/madis-json/releases).
+- Test builds are marked **Pre-release**. Verify the downloaded files with `SHA256SUMS.txt` before installing.
+- Windows SmartScreen or macOS Gatekeeper may show a warning; confirm the download source, publisher, and checksum before allowing the install. The `.sig` files used by in-app updates are Minisign signatures, not platform code-signing certificates.
 
-Test releases are marked as **Pre-release**. Verify downloaded files with the accompanying `SHA256SUMS.txt` before installation.
+## Highlights
 
-## Features
+### Large files, opened on demand
 
-- Parses large JSON files on demand; no artificial 4 GiB limit on 64-bit platforms, subject to system mapping capacity
-- Tree view with virtual scrolling, lazy loading, and pagination
-- Compares 2–8 JSON files side by side with difference filtering and synchronized browsing
-- Watches nested properties with image and web previews
-- Text view for files up to 20 MB
-- Searches object keys and leaf values
-- Opens files by file picker, drag and drop, file association, or clipboard paste
-- Copies property names, values, JSON paths, and complete nodes
-- Light and dark themes
-- Available for Windows, macOS, and Linux
+- A byte-level scanner reads only the ranges it needs, with no artificial 4 GiB limit on 64-bit systems.
+- The tree view uses virtual scrolling and loads children page by page (up to 512 items per page); the whole document never enters the UI as one in-memory tree.
+- Open a file from your file manager, drag it in, use the file association, or paste JSON text, a path, or the file itself.
+
+### Compare versions, not just values
+
+- Compare 2–8 files in one aligned tree with synchronized expand, collapse, selection, and scrolling.
+- Switch between **Show all** and **Differences only**; changed values get character-level red/green highlighting so the exact edit is obvious.
+- Drag files into an empty baseline column or any comparison column, add several at once, and resize all columns together with the dividers or keyboard.
+
+### Find exactly what matters
+
+- Search keys and leaf values with navigation through the result list.
+- Switch the search box to JSONPath mode for expressions such as `$.store.book[*].title`, `$..price`, and `$[?(@.price > 10)]`, then jump straight to a matching node.
+- Inspect a leaf value with one right-click: timestamps, ISO dates, images, links, colors, Cron expressions, HTML, JWT, URL encoding, Base64, Unicode escapes, and nested JSON are recognized and can be copied decoded.
+
+### Watch the fields you care about
+
+- Pin an object or array as the watch root, enter `user.profile.name` or drag nodes from the tree, and follow your selection or lock a record to step through a list.
+- Watched paths merge into a compact tree; objects and arrays load children only when expanded.
+- Image and web URLs are previewed inline in the watch panel, with scripts, forms, and popups restricted.
+
+### Bring messy data in, send clean data out
+
+- Open YAML, TOML, XML, CSV/TSV, INI, properties, `.env`, Markdown tables, query strings, JSON Lines, and multi-document YAML; they are converted to JSON while preserving numeric precision.
+- Smart paste extraction recognizes Java/Go/Python/TypeScript/Ruby/PHP/MongoDB object dumps, Maps, logs, code fences, JSONP, commented JSON, full-width punctuation, cURL, JWT, Protobuf text, and conservatively repaired incomplete JSON.
+- Export the current document to 22 formats: YAML, TOML, XML, CSV/TSV, INI, properties, Markdown, TypeScript, Java, Go, Python, Rust, C#, Kotlin, Swift, Dart, PHP, SQL, Protobuf, GraphQL, and JSON Schema, with live preview and copy/save.
+- Export masking is on by default, covering phone numbers, IDs, emails, bank cards, IP addresses, license plates, social credit codes, passports, database URLs, and custom keys; it uses equal-length redaction and reports hit counts.
+
+### Comfortable to use every day
+
+- Chinese and English in one installer, following the system language or switched instantly from **View → Language**.
+- Light, dark, and system themes; keyboard shortcuts for opening, search, comparison panes, watches, and window pinning.
+- Windows, macOS, and Linux. Installed builds receive verified silent updates; portable builds show a manual-update notice.
+
+## Get started in seconds
+
+1. Open a JSON or supported text file, or paste/drag content into the window.
+2. Press `Alt+C` (or use the `+` button) to add a comparison column; drop in another file to see the shared difference tree.
+3. Press `Ctrl+F` to search; toggle JSONPath mode for path-based queries.
+4. Press `Ctrl+W` to open the watch panel and add properties such as `id,name,orders.0.price`.
+5. Use **File → Export as other format** to preview, mask, and convert the document.
+
+On macOS, use `Cmd` instead of `Ctrl` and `Option` instead of `Alt`.
 
 ## Downloads by platform
 
@@ -34,35 +70,19 @@ Test releases are marked as **Pre-release**. Verify downloaded files with the ac
 | macOS Intel | `.dmg` |
 | macOS Apple Silicon | `.dmg` |
 
-## Version support policy
+## Installation and data, at a glance
 
-Official binaries periodically verify a signed version policy. The latest supported version remains usable even after one year. After a newer version is released, each older version remains usable for at most one additional calendar month, while retaining an absolute limit of one calendar year from its own release date; the earlier deadline applies. Expired or revoked versions must be updated. A previously verified policy may be used offline for up to 14 days. An old installer may still complete installation, but an expired build is blocked from entering the main application at startup.
+- New Windows NSIS/MSI installs use `%LOCALAPPDATA%\Programs\Madis\JSON`; installed data lives in `%LOCALAPPDATA%\Madis\JSON` on Windows, `~/Library/Application Support/Madis/JSON` on macOS, or `~/.local/share/Madis/JSON` on Linux. `Data` holds persistent content, `State/version-policy` holds signed policy and trusted-time state, and `Cache/paste` holds temporary pasted JSON. Your original files stay where they are.
+- On Windows and Linux, pass `--portable` or place a `portable.json` containing exactly `{"version":1}` beside the executable. Data then lives in a `Data` folder next to the program, and updates are manual. macOS does not support portable mode: its `WKWebView` profile is system-managed.
+- A normal uninstall keeps your data; uninstall before switching between NSIS and MSI.
 
-## Installation and signature notice
+## Version support
 
-- **Windows:** Before installation, inspect the digital signature in file properties and verify the publisher. SmartScreen may display a warning; review the download source, checksum information, and system prompts instead of bypassing protection to install software from an unknown source.
-- **Linux:** If the release includes `Madis-JSON-Linux-Signing-Key.asc` and `Madis-JSON-Linux-Signing-Fingerprint.txt`, verify the full fingerprint through a trusted channel before importing the key. After importing it, use `rpm --checksig <file.rpm>` to verify RPM packages. Use `<file.AppImage> --appimage-signature` to inspect embedded AppImage signature information.
-- **macOS:** Follow Gatekeeper's actual verification result and check the developer identity and notarization information. If the system cannot verify the software, confirm the download source and checksum information instead of bypassing protection to install software from an unknown source.
-- On every platform, download only from this repository's Releases and verify `SHA256SUMS.txt`. Tauri Updater `.sig` files protect in-app updates; they are not Windows, macOS, or Linux platform code-signing certificates.
+Official builds stay usable while they are the latest release. After a newer version ships, an older version has at most one more calendar month, and never beyond one year from its own release; a verified policy can be used offline for up to 14 days. Expired or revoked builds must be updated.
 
-## Installation paths, data, and portable mode
+## Privacy note
 
-- New Windows NSIS and MSI installations both default to `%LOCALAPPDATA%\Programs\Madis\JSON`; valid existing installation locations are retained. The application identifier remains `top.madis.json`.
-- **Direct MSI/NSIS switching is unsupported.** An existing registration of the other installer type blocks installation. Uninstall the previous type first, retaining user data, then install the other type.
-- Installed user root: Windows `%LOCALAPPDATA%\Madis\JSON`; macOS `~/Library/Application Support/Madis/JSON`; Linux uses an absolute `$XDG_DATA_HOME/Madis/JSON`, falling back to `~/.local/share/Madis/JSON` when XDG_DATA_HOME is unset or invalid.
-- Under that root, `Data` holds persistent content, `State` holds state, `Cache` holds regenerable content, `WebView` holds the browser profile and localStorage (on Windows the actual profile path is `<root>/WebView/EBWebView`), and `Logs` is created only when needed. Signed version policies, trusted time, and anti-rollback sequence state belong in `State/version-policy`, not disposable cache. Pasted JSON temporary files use `Cache/paste`, not the system temp directory. Original JSON files stay where you opened them; they are not automatically copied into Data.
-- **Windows/Linux portable mode:** pass `--portable`, or place a `portable.json` file containing exactly `{"version":1}` beside the executable. An existing but invalid marker is an error, never a silent fallback. The flag does not create a marker. Paths depend on the executable location, never the working directory; the program directory must be writable.
-- Linux AppImage uses the valid absolute outer `APPIMAGE` package path as its executable anchor. The marker and Data sit beside that package, never in its temporary read-only mount or cwd. A present but invalid APPIMAGE value is an error.
-- The portable root is `<executable-directory>/Data`, which itself holds persistent content. `State`, `Cache`, `WebView`, and `Logs` are children of this root; there is no `Data/Data`. Preserve the entire Data directory, especially State/version-policy, when replacing program files.
-- Portable mode still checks signed version policies, enforces support deadlines, and announces available updates, but **never invokes the installer Updater and does not automatically update portable files**. Download manually, close the app, replace program files, and retain Data. Do not run NSIS/MSI to turn a portable copy into an installed application.
-- **macOS portable mode is unsupported:** the flag or a valid marker produces a clear startup error. Installed Data/State use the new root above, but WKWebView profile/localStorage remain system-managed, outside WebView. Custom profile directories cannot provide full portability; do not write inside a signed .app bundle.
-- Normal uninstall retains user content. NSIS's explicit delete-data option removes only the current user's installed `%LOCALAPPDATA%\Madis\JSON` root, never the Madis parent, legacy ID directories, or portable Data. MSI retains user data by default. To remove portable data manually, delete only that copy's Data directory.
-- No runtime migration from previous identifiers or user directories is performed; existing user data is not modified.
-
-## Data and privacy
-
-- Visible network links in the watch panel are accessed automatically and may disclose your IP address and other standard request information to the destination; review link targets when working with sensitive data.
-- Web previews restrict scripts, forms, popups, and same-origin permissions. Some sites block embedding and may not display a preview.
+Visible network links in the watch panel are fetched automatically and reveal standard request information such as your IP address to the destination. Web previews restrict scripts, forms, popups, and same-origin access; some sites refuse to be embedded.
 
 ## Feedback
 

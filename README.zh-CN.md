@@ -2,28 +2,64 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-Madis JSON：跨平台大文件 JSON 查看与分析工具，支持按需树形浏览、全文搜索、多文件差异对比和属性观察。
+Madis JSON：跨平台大文件 JSON 查看与分析工具。无需把整份文件读入内存即可浏览，支持精确搜索、多文件并排对比和格式导出，把杂乱的数据整理成你要看的模样。
 
 官方网站：<https://madis.top>
 
 ## 下载
 
-请从 [GitHub Releases](https://github.com/MadisTop/madis-json/releases) 或 [Gitee 发行版](https://gitee.com/Madis/madis-json/releases) 下载最新安装包。
+- 从 [GitHub Releases](https://github.com/MadisTop/madis-json/releases) 或 [Gitee 发行版](https://gitee.com/Madis/madis-json/releases) 获取最新安装包。
+- 测试版本会标记为 **Pre-release**。安装前请使用随版本提供的 `SHA256SUMS.txt` 校验文件。
+- Windows SmartScreen 或 macOS Gatekeeper 弹出提示时，请先确认下载来源、发布者与校验信息；应用内更新使用的 `.sig` 是 Minisign 验签文件，不是平台代码签名证书。
 
-测试版本会标记为 **Pre-release**。安装前请使用随版本提供的 `SHA256SUMS.txt` 校验下载文件。
+## 功能亮点
 
-## 主要功能
+### 大文件也能从容打开
 
-- 大型 JSON 文件按需解析；64 位平台不设 4 GiB 人为上限，实际受系统映射能力限制
-- 树形视图支持虚拟滚动、懒加载和分页
-- 支持 2～8 个 JSON 文件并排对比、差异筛选和联动浏览
-- 观察窗支持嵌套属性浏览，以及图片和网页预览
-- 20 MB 以内文件可使用文本视图
-- 支持搜索对象属性名和叶子值
-- 支持文件选择、拖放、文件关联和剪贴板粘贴打开
-- 支持复制属性名、值、JSON 路径和完整节点
-- 支持明亮与暗色主题
-- 支持 Windows、macOS 和 Linux
+- 字节级扫描器按需读取文件区间；64 位平台不设 4 GiB 人为上限。
+- 树形视图使用虚拟滚动，子节点按页加载（每页最多 512 项），不在界面里拼出一棵完整内存树。
+- 文件选择器、拖放、文件关联都可以打开文档；也可以直接粘贴 JSON 文本、文件路径或文件本体。
+
+### 对比差异，一眼看清
+
+- 2～8 个文件共用一棵对齐树，展开、收起、选择和纵向滚动全部联动。
+- 可在“显示全部”与“只看差异”之间切换；变化的值做字符级红绿高亮，精确指出改了哪几个字符。
+- 文件可拖入空的基准列或任意对比列，一次拖入多份会自动从左到右装入；列宽可拖动或用键盘统一调整。
+
+### 找到真正关心的值
+
+- 搜索对象属性名和叶子值，并可逐条定位命中结果。
+- 搜索框切换到 JSONPath 模式后，可用 `$.store.book[*].title`、`$..price`、`$[?(@.price > 10)]` 等表达式查询并直接跳到对应节点。
+- 右键叶子值即可识别时间戳、ISO 日期、图片、链接、颜色、Cron、HTML、JWT、URL 编码、Base64、Unicode 转义和嵌套 JSON，并复制解码结果。
+
+### 观察窗持续盯住关键字段
+
+- 可固定对象或数组作为观察主目录，输入 `user.profile.name` 或从主树拖入属性；支持跟随选择，也可锁定一条记录逐项翻阅。
+- 多条观察路径合并成轻量树，对象和数组只在展开时加载子节点。
+- 图片与网页链接可在观察窗内直接预览，脚本、表单和弹窗均受限。
+
+### 杂乱数据进得来，结果出得去
+
+- 直接打开 YAML、TOML、XML、CSV/TSV、INI、properties、`.env`、Markdown 表格、查询串、JSON Lines 和多文档 YAML，自动转换为 JSON 且保留数字精度。
+- 粘贴智能提取覆盖 Java/Go/Python/TypeScript/Ruby/PHP/MongoDB 对象打印、Map、日志、代码围栏、JSONP、带注释 JSON、中文全角标点、cURL、JWT、Protobuf 文本和保守修复的未闭合 JSON。
+- “文件 → 导出为其他格式”支持 22 种格式：YAML、TOML、XML、CSV/TSV、INI、properties、Markdown，TypeScript、Java、Go、Python、Rust、C#、Kotlin、Swift、Dart、PHP 代码，以及 SQL、Protobuf、GraphQL、JSON Schema；可预览、复制和保存。
+- 导出默认开启脱敏，覆盖手机号、身份证、邮箱、银行卡、IP、车牌、统一社会信用代码、护照、数据库连接串和指定字段；等长遮蔽并显示命中次数。
+
+### 日常使用更顺手
+
+- 单安装包内置中英文，默认跟随系统语言，也可在“视图 → 语言”即时切换。
+- 浅色、深色、跟随系统三种主题；打开文件、搜索、对比窗、观察窗和窗口置顶都有快捷键。
+- 支持 Windows、macOS 和 Linux。安装版静默下载并验证更新，便携版提示手动下载。
+
+## 快速上手
+
+1. 打开 JSON 或受支持的文本文件，也可以把内容粘贴或拖进窗口。
+2. 按 `Alt+C`（或点击 `+`）添加对比列，再拖入另一份文件查看差异树。
+3. 按 `Ctrl+F` 搜索；切换 JSONPath 模式可按路径查询。
+4. 按 `Ctrl+W` 打开观察窗，添加 `id,name,orders.0.price` 等属性。
+5. 通过“文件 → 导出为其他格式”预览、脱敏并导出文档。
+
+macOS 下请使用 `Cmd` 代替 `Ctrl`，`Option` 代替 `Alt`。
 
 ## 平台安装包
 
@@ -34,36 +70,20 @@ Madis JSON：跨平台大文件 JSON 查看与分析工具，支持按需树形�
 | macOS Intel | `.dmg` |
 | macOS Apple Silicon | `.dmg` |
 
+## 安装与数据（简要）
+
+- Windows NSIS/MSI 新安装默认使用 `%LOCALAPPDATA%\Programs\Madis\JSON`；用户数据根目录在 Windows 为 `%LOCALAPPDATA%\Madis\JSON`，macOS 为 `~/Library/Application Support/Madis/JSON`，Linux 为 `~/.local/share/Madis/JSON`。`Data` 保存持久内容，`State/version-policy` 保存已签名策略与可信时间，`Cache/paste` 保存粘贴临时文件；原始文件仍在原位置。
+- Windows/Linux 可传入 `--portable`，或在程序旁放置内容为 `{"version":1}` 的 `portable.json` 启用便携模式。数据保存在程序旁的 `Data` 目录，更新需手动完成。macOS 不支持便携模式，`WKWebView` profile 由系统管理。
+- 普通卸载会保留用户数据；在 NSIS 与 MSI 之间切换前请先卸载。
+
 ## 版本支持策略
 
-官方二进制会定期验证已签名的版本策略。最新版即使发布超过一年也持续可用；发布更新版本后，每个旧版本最多再使用一个自然月，同时保留自身发布日期满一年的绝对上限，两者以较早时间为准，到期或被撤销后必须更新。最近一次验证成功后最多可离线使用 14 天。旧安装包仍可能完成安装，但过期版本会在启动时阻止进入主功能。
-
-## 安装与签名提示
-
-- **Windows**：安装前在文件属性中查看数字签名并核对发布者。SmartScreen 可能提示风险；请结合下载来源、校验信息和系统提示判断，不要绕过保护安装来源不明的软件。
-- **Linux**：如该版本附带 `Madis-JSON-Linux-Signing-Key.asc` 和 `Madis-JSON-Linux-Signing-Fingerprint.txt`，请先通过可信渠道核对完整指纹再导入公钥。RPM 可在导入公钥后用 `rpm --checksig <文件.rpm>` 验证；AppImage 可用 `<文件.AppImage> --appimage-signature` 查看嵌入签名信息。
-- **macOS**：以 Gatekeeper 的实际校验结果为准，核对开发者身份和公证信息；系统无法验证时，先确认下载来源与校验信息，不要绕过保护安装来源不明的软件。
-- 所有平台都应只从本仓库 Release 下载，并核对 `SHA256SUMS.txt`。Tauri Updater 的 `.sig` 是应用内更新验签文件，不等于 Windows、macOS 或 Linux 的系统代码签名。
-
-## 安装路径、数据与便携模式
-
-- Windows NSIS 与 MSI 的新安装默认程序目录均为 `%LOCALAPPDATA%\Programs\Madis\JSON`；已有合法安装位置会保留。产品标识保持 `top.madis.json`。
-- MSI 与 NSIS **不支持直接互转**，检测到另一类型的安装登记时会阻止覆盖；请先卸载旧类型（保留用户数据）再安装另一类型。
-- 安装模式用户根：Windows `%LOCALAPPDATA%\Madis\JSON`；macOS `~/Library/Application Support/Madis/JSON`；Linux 为有效绝对 `$XDG_DATA_HOME/Madis/JSON`，否则 `~/.local/share/Madis/JSON`。
-- 根下 `Data` 保存持久内容，`State` 保存状态，`Cache` 保存可再生内容，`WebView` 保存浏览器 profile 与 localStorage（Windows 实际 profile 路径为 `<root>/WebView/EBWebView`），`Logs` 仅在需要时创建。可信时间、策略序号与已签名版本策略保存在 `State/version-policy`，不可当缓存清理；粘贴 JSON 临时文件位于 `Cache/paste`，不使用系统临时目录。打开的原始 JSON 文件仍在用户选择的位置，不会自动复制到 Data。
-- **Windows/Linux 便携模式**：传入 `--portable`，或在可执行文件旁创建严格内容为 `{"version":1}` 的 `portable.json`。marker 存在但无效会报错，不静默回退。`--portable` 不会自动写 marker；路径只相对于可执行文件，不取决于工作目录。程序目录必须可写。
-- Linux AppImage 使用有效绝对 `APPIMAGE` 外层包路径作为程序锚点；marker 与 Data 都在外层包旁，不使用临时只读挂载或 cwd。`APPIMAGE` 存在但无效时明确报错。
-- 便携根为 `<exe目录>/Data`，该目录本身就是持久内容根；`State`、`Cache`、`WebView`、`Logs` 都在其下，不产生 `Data/Data`。保留整个 Data（尤其 State/version-policy）才能保留便携状态。
-- 便携模式仍检查签名版本策略、执行支持期限门禁并提示更新，但**不调用安装型 Updater、不自动更新便携程序**。请手动下载，关闭应用后替换程序文件并保留 Data；不要运行 NSIS/MSI 把便携版转换为安装版。
-- **macOS 不支持便携模式**：`--portable` 或有效 marker 会明确拒绝启动。安装版 Data/State 使用上述新根，但 WKWebView profile/localStorage 由系统管理，不位于 WebView；不能通过自定义目录实现全便携，也不要写入签名后的 .app 内部。
-- 普通卸载保留用户内容。NSIS 显式勾选删除数据时仅删除当前用户安装模式的 `%LOCALAPPDATA%\Madis\JSON`，不删除 Madis 父目录、旧 ID 目录或便携 Data；MSI 默认保留用户数据。手动清理便携版时仅删除该副本的 Data。
-- 不在运行时自动迁移旧 ID 或旧用户目录，不改动原有用户数据。
+官方版本在仍是最新版时持续可用；发布新版后，旧版最多再使用一个自然月，且不超过自身发布满一年；已验证的策略最多支持 14 天离线使用。过期或被撤销的版本需要更新。
 
 ## 数据与隐私
 
-- 观察窗中可见的网络链接会自动发起访问，可能向目标站点披露 IP 地址等常规请求信息；处理敏感数据时请留意链接目标。
-- 网页预览限制了脚本、表单、弹窗和同源权限；部分网站会拒绝嵌入，可能无法显示预览。
+观察窗中可见的网络链接会自动发起访问，可能向目标站点披露 IP 等常规请求信息。网页预览限制脚本、表单、弹窗和同源权限；部分网站会拒绝嵌入。
 
 ## 问题反馈
 
-安装或使用过程中遇到问题，可以通过本仓库的 Issues 页面反馈。请勿在问题附件或截图中包含私密 JSON 数据。
+安装或使用中遇到问题，请通过本仓库 Issues 页面反馈；请勿在附件或截图中包含私密 JSON 数据。
